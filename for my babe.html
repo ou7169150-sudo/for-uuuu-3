@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Anime Love 💖</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+background: url("happy_valentines.jpg") no-repeat center center/cover;
+}
+
+/* Overlay blur */
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(4px);
+}
+
+h1 {
+    position: relative;
+    text-align: center;
+    color: white;
+    font-size: 45px;
+    margin-top: 120px;
+    z-index: 2;
+    text-shadow: 2px 2px 10px pink;
+}
+
+.btn {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 20px;
+    transition: 0.3s;
+    position: absolute;
+    z-index: 2;
+}
+
+#yes {
+    background-color: #ff4d6d;
+    color: white;
+    left: 40%;
+    top: 55%;
+}
+
+#no {
+    background-color: #222;
+    color: white;
+    left: 55%;
+    top: 55%;
+}
+
+#result {
+    position: relative;
+    margin-top: 250px;
+    text-align: center;
+    font-size: 35px;
+    color: white;
+    display: none;
+    z-index: 2;
+    animation: fadeIn 1s ease-in-out;
+    text-shadow: 2px 2px 10px red;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* Falling hearts */
+.heart {
+    position: fixed;
+    top: -10px;
+    color: pink;
+    font-size: 20px;
+    animation: fall linear forwards;
+    z-index: 1;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+/* Music button */
+#musicBtn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 3;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<h1>I lovee u ❤️</h1>
+
+<button id="yes" class="btn">Lovee uu too ❤️</button>
+<button id="no" class="btn">Tidak ❌</button>
+<button id="musicBtn">Pause Music 🎵</button>
+
+<div id="result">YEAAYYY 😍💖 I lovee uuu toooo ❤️</div>
+
+<!-- GANTI LINK MP3 DI BAWAH DENGAN MUSIK ANIME YANG KAMU MAU -->
+<audio id="bgMusic" loop>
+<source src="seasons.mp3" type="audio/mpeg">
+
+</audio>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const result = document.getElementById("result");
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+// Tombol tidak kabur
+noBtn.addEventListener("mouseover", function() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// Klik yes
+yesBtn.addEventListener("click", function() {
+    result.style.display = "block";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+});
+
+// Music toggle
+musicBtn.addEventListener("click", function(){
+    if (music.paused) {
+        music.play();
+        musicBtn.innerText = "Pause Music 🎵";
+    } else {
+        music.pause();
+        musicBtn.innerText = "Play Music 🎵";
+    }
+});
+
+// Falling hearts generator
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
